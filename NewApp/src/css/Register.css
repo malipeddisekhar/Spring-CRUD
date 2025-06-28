@@ -1,0 +1,76 @@
+/* Register.css */
+body {
+  background-color: #ffe6e6;
+  font-family: Arial, sans-serif;
+}
+
+.register-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.register-container {
+  background-color: #fff5f5;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  border: 2px solid red;
+  width: 400px;
+}
+
+.title {
+  text-align: center;
+  color: #d32f2f;
+  margin-bottom: 25px;
+}
+
+.register-form .form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.register-form label {
+  font-weight: bold;
+  color: #c62828;
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.register-form input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 2px solid #ccc;
+  text-align: center;
+  transition: border-color 0.3s ease;
+}
+
+.register-form input:focus {
+  border-color: red;
+  outline: none;
+}
+
+.register-form button {
+  background-color: red;
+  color: white;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.register-form button:hover {
+  background-color: darkred;
+}
+
+.preview {
+  background: #ffecec;
+  margin-top: 20px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1.5px dashed red;
+}
