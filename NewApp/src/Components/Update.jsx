@@ -1,6 +1,7 @@
 import { useState } from "react"//Store and update the values in that hook function
 import axios from "axios"//Sends the data from the backend
 import { useNavigate } from "react-router-dom"
+import '../css/Update.css';
 
 function Update()
 {
@@ -26,22 +27,20 @@ function Update()
         nav("/adm")
     }
     return(
-        <>
-        <h2>Welcome toupdate page</h2>
-        <p>Email:{form.email}</p>
-        <p>Password:{form.psw}</p>
-        <p>Password:{npsw}</p>
-        {/* This is the variales are stored into the {} brackets */}
-        <form onSubmit={Submit}>
-            <input onChange={Change} type="email" name="email" placeholder="Enter the email"/>
-            <br />
-            <input onChange={Change} type="password" name="psw" placeholder="Enter the psw"/>
-            <br />
-            <input onChange={(e)=>{setnewpsw(e.target.value)}} type="password" name="newpsw" placeholder="Enter the newpsw"/>
-            <br />
-            <button type="Submit">Update</button>
-        </form>
-        </>
+        <div className="update-page">
+            <div className="update-container">
+                <h2>Welcome to Update Page</h2>
+                <form onSubmit={Submit} autoComplete="off">
+                    <input onChange={Change} type="email" name="email" placeholder="Enter the email" autoComplete="new-email" required />
+                    <br />
+                    <input onChange={Change} type="password" name="psw" placeholder="Enter the password" autoComplete="new-password" minLength="6" required />
+                    <br />
+                    <input onChange={(e)=>{setnewpsw(e.target.value)}} type="password" name="newpsw" placeholder="Enter the new password" autoComplete="new-password" minLength="6" required />
+                    <br />
+                    <button type="Submit">Update</button>
+                </form>
+            </div>
+        </div>
     )
 }
 export default Update

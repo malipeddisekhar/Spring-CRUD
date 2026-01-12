@@ -26,7 +26,6 @@ import Viewall from './Components/Viewall'
 function App() {
   return (
     <>
-    <h1>This is the Main app</h1>
    <BrowserRouter>
    <Routes>
     <Route path='/' element={<Home/>}/>

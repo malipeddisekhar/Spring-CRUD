@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import '../css/Login.css'; // CSS from previous step
 
 function Login() {
@@ -32,24 +32,23 @@ function Login() {
       <h2 className="heading">Login Page</h2>
 
       <div className="form-box">
-        <form onSubmit={Sub}>
+        <form onSubmit={Sub} autoComplete="off">
           <div className="form-group">
             <label>Email</label>
-            <input onChange={Change} type="email" name="email" placeholder="Enter your email" />
+            <input onChange={Change} type="email" name="email" placeholder="Enter your email" value={form.email} autoComplete="new-email" />
           </div>
 
           <div className="form-group">
             <label>Password</label>
-            <input onChange={Change} type="password" name="psw" placeholder="Enter your password" />
+            <input onChange={Change} type="password" name="psw" placeholder="Enter your password" value={form.psw} autoComplete="new-password" minLength="6" required />
           </div>
 
           <button type="submit" className="submit-btn">Login</button>
         </form>
-      </div>
-
-      <div className="live-preview">
-        <p><strong>Email:</strong> {form.email}</p>
-        <p><strong>Password:</strong> {form.psw}</p>
+        
+        <div className="redirect-link">
+          <p>Don't have an account? <Link to="/reg">Register here</Link></p>
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,8 @@
 import { useState } from "react"
 import axios from "axios"
 import { useNavigate } from "react-router-dom"
+import '../css/Delete.css';
+
 function Delete()
 {
     const nav=useNavigate();//Its redirect to the another page in that program
@@ -41,18 +43,18 @@ function Delete()
 //     }
 // } 
     return(
-        <>
-        <h3>Welcome to Delete page</h3>
-        <p>Email:{form.email}</p>
-        <p>Password:{form.psw}</p>
-        <form onSubmit={Sub}>
-            <input onChange={Change} type="email" name="email" placeholder="Enter the email"/>
-            <br />
-            <input onChange={Change} type="password" name="psw" placeholder="Enter the psw"/>
-            <br />
-            <button type="Submit">Delete</button>
-        </form>
-        </>
+        <div className="delete-page">
+            <div className="delete-container">
+                <h3>Welcome to Delete Page</h3>
+                <form onSubmit={Sub} autoComplete="off">
+                    <input onChange={Change} type="email" name="email" placeholder="Enter the email" autoComplete="new-email" required />
+                    <br />
+                    <input onChange={Change} type="password" name="psw" placeholder="Enter the password" autoComplete="new-password" minLength="6" required />
+                    <br />
+                    <button type="Submit">Delete</button>
+                </form>
+            </div>
+        </div>
     )
 }
 export default Delete

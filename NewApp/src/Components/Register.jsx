@@ -1,5 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 import '../css/Register.css'; // CSS from previous step
 
 function Register() {
@@ -18,6 +19,12 @@ function Register() {
     const res = await axios.post("http://localhost:1234/register", form);
     console.log(res);
     alert(res.data);
+    // Clear form after successful registration
+    setform({
+      uname: "",
+      email: "",
+      psw: ""
+    });
   };
 
   return (
@@ -25,7 +32,7 @@ function Register() {
       <div className="register-container">
         <h2 className="title">Welcome to Register Page</h2>
 
-        <form className="register-form" onSubmit={Submit}>
+        <form className="register-form" onSubmit={Submit} autoComplete="off">
           <div className="form-group">
             <label>Name:</label>
             <input
@@ -34,6 +41,7 @@ function Register() {
               name="uname"
               placeholder="Enter your name"
               value={form.uname}
+              autoComplete="new-name"
               required
             />
           </div>
@@ -46,6 +54,7 @@ function Register() {
               name="email"
               placeholder="Enter your email"
               value={form.email}
+              autoComplete="new-email"
               required
             />
           </div>
@@ -58,18 +67,17 @@ function Register() {
               name="psw"
               placeholder="Enter your password"
               value={form.psw}
+              autoComplete="new-password"
+              minLength="6"
               required
             />
           </div>
 
           <button type="submit">Register</button>
         </form>
-
-        {/* 👇 Live Preview */}
-        <div className="preview">
-          <p><strong>Live Name:</strong> {form.uname}</p>
-          <p><strong>Live Email:</strong> {form.email}</p>
-          <p><strong>Live Password:</strong> {form.psw}</p>
+        
+        <div className="redirect-link">
+          <p>Already have an account? <Link to="/log">Sign In</Link></p>
         </div>
       </div>
     </div>
